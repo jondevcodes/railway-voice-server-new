@@ -36,7 +36,7 @@ app.get('/health', (req, res) => {
 
 app.get('/test', (req, res) => {
   res.json({
-    message: 'Test endpoint working!',
+    message: 'Test endpoint working! - FRESH DEPLOYMENT',
     timestamp: new Date().toISOString(),
     env: {
       SUPABASE_URL: process.env.SUPABASE_URL ? '✅ Set' : '❌ Missing',
