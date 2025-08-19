@@ -4,7 +4,10 @@ const WebSocket = require('ws');
 console.log('🚀 Starting Railway Voice Server...');
 console.log('Environment variables:', {
   PORT: process.env.PORT,
-  NODE_ENV: process.env.NODE_ENV
+  NODE_ENV: process.env.NODE_ENV,
+  SUPABASE_URL: process.env.SUPABASE_URL ? '✅ Set' : '❌ Missing',
+  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ? '✅ Set' : '❌ Missing',
+  DEEPGRAM_API_KEY: process.env.DEEPGRAM_API_KEY ? '✅ Set' : '❌ Missing'
 });
 
 // Create Express app
@@ -34,7 +37,12 @@ app.get('/health', (req, res) => {
 app.get('/test', (req, res) => {
   res.json({
     message: 'Test endpoint working',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    env: {
+      SUPABASE_URL: process.env.SUPABASE_URL ? '✅ Set' : '❌ Missing',
+      SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ? '✅ Set' : '❌ Missing',
+      DEEPGRAM_API_KEY: process.env.DEEPGRAM_API_KEY ? '✅ Set' : '❌ Missing'
+    }
   });
 });
 
